@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "mobile.getagent/agentmob",
+  "title": "AgentMob",
+  "description": "A real US mobile number for your own AI agent: send and read texts and verification codes.",
+  "version": "1.0.0",
+  "websiteUrl": "https://getagent.mobile",
+  "repository": {
+    "url": "https://github.com/rockstar-automations/agentmob-mcp",
+    "source": "github"
+  },
+  "icons": [
+    { "src": "https://getagent.mobile/icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
+    { "src": "https://getagent.mobile/icon-400.png", "mimeType": "image/png", "sizes": ["400x400"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://feed.getagent.mobile/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your AgentMob key as a Bearer token. Get a number at https://getagent.mobile to get one.",
+          "value": "Bearer {am_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "am_key": {
+              "description": "Your AgentMob key, starting with am_, from your number page.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
