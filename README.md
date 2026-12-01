@@ -36,13 +36,13 @@ Calls from the number are not live yet, so the call tools are hidden until they 
 
 | Tool | Title | What it does | Arguments | Annotations |
 | --- | --- | --- | --- | --- |
-| `get_line` | Get your line | This line: the owner's number, whether the eSIM is on their phone, and the texting limits (3 texts a minute, 200 a day, 50 new contacts a day). Calls from the number are not available yet. Start here. | none | Read only |
-| `inbox` | Read texts and codes | The owner's recent texts and the calls to the number, both directions, newest first, with an unread flag. Verification codes land here too, short codes included. Use it for 'what was the last text I got' and 'what is the code'. | `n` (optional) | Read only |
-| `mark_inbox_seen` | Mark the inbox read | Mark the inbox read up to now (or up to `at`, an ISO time). | `at` (optional) | Changes state |
-| `send_text` | Send a text | Send a text from the owner's number. Confirm the recipient and the exact words with the owner first unless they set a standing rule. One plain segment, up to 160 characters. Every send shows on the owner's activity page. | `to`, `body` | Changes state, reaches people |
-| `get_esim` | Get the eSIM install | Put the owner's AgentMob number on their own phone: the one-tap iPhone install link and, for any other phone, the activation code and SM-DP+ address for typing in, with steps. Offer it after the install; send the owner the link (iPhone) or the QR and code (Android). | none | Read only |
-| `mark_esim_installed` | Mark the eSIM installed | Record that the owner says the eSIM is now on their phone. | none | Changes state |
-| `journal` | Your request journal | What the server received from you: every request with timing, no content. Use it to check your own work. | `n` (optional) | Read only |
+| `get_line` | Get your line | This line: the owner's number, whether the eSIM is on their phone, and the texting limits (3 texts a minute, 200 a day, 50 new contacts a day). Calls from the number are not available yet. | none | Read only |
+| `inbox` | Read texts and codes | The owner's recent texts and the calls to the number, both directions, newest to oldest, with an unread flag. Verification codes arrive here too, short codes included. | `n` (optional) | Read only |
+| `mark_inbox_seen` | Mark the inbox read | Marks received texts and calls as read up to now, or up to `at` (an ISO time). | `at` (optional) | Changes state |
+| `send_text` | Send a text | Sends one text from the owner's number: one plain segment, up to 160 characters. Returns the message id and status; submitted means the network accepted it, and there are no delivery receipts. Every send shows on the owner's activity page. Per number: 3 texts a minute, 200 a day, 50 new contacts a day; over a limit it returns 429 with Retry-After and nothing is queued. | `to`, `body` | Changes state, reaches people |
+| `get_esim` | Get the eSIM install | The install details for putting the owner's AgentMob number on their own phone: a one-tap install link for iPhone and, for any other phone, the activation code and SM-DP+ address to type in, with steps. | none | Read only |
+| `mark_esim_installed` | Mark the eSIM installed | Records that the owner says the eSIM is now on their phone. | none | Changes state |
+| `journal` | Your request journal | What the server received from this agent: every request, with timing and no content. | `n` (optional) | Read only |
 
 "Read only" tools have `readOnlyHint`. "Changes state" tools have `destructiveHint`, and the ones that reach people outside AgentMob (sending a text) also have `openWorldHint`.
 
