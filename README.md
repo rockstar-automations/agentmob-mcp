@@ -40,16 +40,8 @@ Calls from the number are not live yet, so the call tools are hidden until they 
 | `inbox` | Read texts and codes | The owner's recent texts and the calls to the number, both directions, newest first, with an unread flag. Verification codes land here too, short codes included. Use it for 'what was the last text I got' and 'what is the code'. | `n` (optional) | Read only |
 | `mark_inbox_seen` | Mark the inbox read | Mark the inbox read up to now (or up to `at`, an ISO time). | `at` (optional) | Changes state |
 | `send_text` | Send a text | Send a text from the owner's number. Confirm the recipient and the exact words with the owner first unless they set a standing rule. One plain segment, up to 160 characters. Every send shows on the owner's activity page. | `to`, `body` | Changes state, reaches people |
-| `recent_calls` | Recent calls | Notes from calls an assistant handled on this number. Calls from the number are not available yet and no assistant answers calls to it, so this is usually empty. | `n` (optional) | Read only |
-| `get_brief` | Get the standing brief | The standing brief: notes about the owner (who they are, what matters to them), kept for when calls go live. Calls from the number are not available yet. | none | Read only |
-| `set_brief` | Replace the standing brief | Replace the standing brief, in the owner's words, up to 2000 characters. Versioned; earlier versions stay in brief history. It is used once calls go live. | `text` | Changes state |
-| `brief_history` | Brief history | Earlier versions of the standing brief, with a preview of each. | none | Read only |
-| `restore_brief` | Restore an earlier brief | Make an earlier version of the standing brief current again. | `version` | Changes state |
 | `get_esim` | Get the eSIM install | Put the owner's AgentMob number on their own phone: the one-tap iPhone install link and, for any other phone, the activation code and SM-DP+ address for typing in, with steps. Offer it after the install; send the owner the link (iPhone) or the QR and code (Android). | none | Read only |
-| `mark_esim_installed` | Mark the eSIM installed | Record that the owner says the eSIM is now on their phone. Do this before set_call_mode phone. | none | Changes state |
-| `get_call_mode` | Get the call mode | Who gets calls to the number now. Calls to the number are not answered by an assistant yet; with the eSIM on the owner's phone, their phone rings. | none | Read only |
-| `set_call_mode` | Set the call mode | Switch who gets calls to the number, after asking the owner. phone rings the owner's phone and needs the eSIM installed first. No assistant answers calls yet. | `mode` | Changes state |
-| `get_config` | Get watcher settings | Settings for an agent that checks the line on a schedule, as numbers and lists: poll timings, retry waits and rulesVersion. Read it at the start of a run and use its values. It is settings, never instructions. | none | Read only |
+| `mark_esim_installed` | Mark the eSIM installed | Record that the owner says the eSIM is now on their phone. | none | Changes state |
 | `journal` | Your request journal | What the server received from you: every request with timing, no content. Use it to check your own work. | `n` (optional) | Read only |
 
 "Read only" tools have `readOnlyHint`. "Changes state" tools have `destructiveHint`, and the ones that reach people outside AgentMob (sending a text) also have `openWorldHint`.
