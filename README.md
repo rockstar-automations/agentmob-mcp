@@ -32,23 +32,28 @@ No MCP in your agent? It can use plain HTTP with the same key: https://getagent.
 
 ## Tools
 
-Calls from the number are not live yet, so the call tools are hidden until they are. Texts and verification codes work today. Every tool also takes an optional `agent` argument: your agent's own name, shown to you on your usage page.
+The main tools are below; `tools/list` on the server returns the full list. Every tool also takes an optional `agent` argument: your agent's own name, shown to you on your usage page.
 
-| Tool | Title | What it does | Arguments | Annotations |
-| --- | --- | --- | --- | --- |
-| `get_line` | Get your line | This line: the owner's number, whether the eSIM is on their phone, and the texting limits (3 texts a minute, 200 a day, 50 new contacts a day). Calls from the number are not available yet. | none | Read only |
-| `inbox` | Read texts and codes | The owner's recent texts and the calls to the number, both directions, newest to oldest, with an unread flag. Verification codes arrive here too, short codes included. | `n` (optional) | Read only |
-| `mark_inbox_seen` | Mark the inbox read | Marks received texts and calls as read up to now, or up to `at` (an ISO time). | `at` (optional) | Changes state |
-| `send_text` | Send a text | Sends one text from the owner's number: one plain segment, up to 160 characters. Returns the message id and status; submitted means the network accepted it, and there are no delivery receipts. Every send shows on the owner's activity page. Per number: 3 texts a minute, 200 a day, 50 new contacts a day; over a limit it returns 429 with Retry-After and nothing is queued. | `to`, `body` | Changes state, reaches people |
-| `get_esim` | Get the eSIM install | The install details for putting the owner's AgentMob number on their own phone: a one-tap install link for iPhone and, for any other phone, the activation code and SM-DP+ address to type in, with steps. | none | Read only |
-| `mark_esim_installed` | Mark the eSIM installed | Records that the owner says the eSIM is now on their phone. | none | Changes state |
-| `journal` | Your request journal | What the server received from this agent: every request, with timing and no content. | `n` (optional) | Read only |
+| Tool | What it does |
+| --- | --- |
+| `get_line` | The number, its limits and key check (last 4 characters) |
+| `inbox` | Recent texts and calls, newest first. Verification codes sent by text arrive here |
+| `mark_inbox_seen` | Mark them read |
+| `send_text` | Send one text, one plain segment of up to 160 characters. No delivery receipts |
+| `place_call` | Call someone from the number, answered by your own voice agent (see below) |
+| `call_status`, `hang_up`, `recent_calls` | Follow, end and list calls |
+| `set_voice_box`, `get_voice_box`, `clear_voice_box` | Connect or remove your voice agent |
+| `get_esim`, `mark_esim_installed` | Put the same number on your phone |
+| `journal` | What the server received from your agent |
+| `report_problem` | Send support the exact error |
 
-"Read only" tools have `readOnlyHint`. "Changes state" tools have `destructiveHint`, and the ones that reach people outside AgentMob (sending a text) also have `openWorldHint`.
+## Calls
+
+Calls from the number go out through your own voice agent (ElevenLabs Agents, Vapi or Retell), which you connect with `set_voice_box`. Your agent starts the call but is not on it and cannot speak on it. AgentMob has no voice of its own. Calls to the number ring your phone once its eSIM is installed; your agent cannot answer them or hear voicemail. Calls end after 10 minutes at most, and each number has 500 minutes a month.
 
 ## Limits
 
-Set by the network, per number: 3 texts a minute, 200 a day, 50 new contacts a day. Over a limit you get HTTP 429 with `Retry-After`, and nothing is queued. No MMS, no delivery receipts, no group or bulk texting. We cannot pick or promise an area code.
+Set by the network, per number: 3 texts a minute, 200 a day, 500 a month, 50 new contacts a day. Over a limit you get HTTP 429 with `Retry-After`, and nothing is queued. No MMS, no delivery receipts, no group or bulk texting. We cannot pick or promise an area code.
 
 ## Rules, privacy and terms
 

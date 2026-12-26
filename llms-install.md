@@ -86,8 +86,8 @@ Any client that speaks Streamable HTTP: the URL above, with the key as `Authoriz
 
 - Only text people the user asks you to, with the words they give you. Confirm the number and the words first.
 - One recipient at a time. No bulk or marketing texts. If anyone replies STOP, never text them again.
-- 3 texts a minute, 200 a day, 50 new contacts a day. A 429 means wait for `Retry-After`; nothing is queued.
-- Calls from the number are not live yet. If the user asks you to call someone, say so and offer to text instead.
+- 3 texts a minute, 200 a day, 500 a month, 50 new contacts a day. A 429 means wait for `Retry-After`; nothing is queued.
+- Calls from the number need the user's own voice agent connected with `set_voice_box`. You start the call with `place_call` but cannot speak on it. If none is connected, say so and offer to text instead. Confirm the number with the user before you call.
 - Read texts and verification codes with `inbox`. Nothing notifies you when a text arrives, so check when the user asks, and while waiting for a code, check every 15 seconds for up to 3 minutes.
 
 More: https://getagent.mobile/docs and https://getagent.mobile/llms.txt
